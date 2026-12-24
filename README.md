@@ -11,42 +11,29 @@ from recurrent models to attention, Transformers, pretrained LLMs, and parameter
 
 ---
 
+## Highlights
+
+- [BeRP compact Transformer LM](hw/hw_berp_compact_lm.ipynb): 636,544 parameters, validation PPL 16.86, and 30/30. Includes a weight-tying comparison.
+- [HW7 LoRA fine-tuning](hw/hw07_lora.ipynb): Qwen2.5-1.5B with 1,089,536 trainable parameters (0.0705%); T4 peak memory 3.47 GB and adapter size 4.2 MB.
+
 ## How I study
 
-Each lab follows the course code line by line, then goes one step further:
-
-- **Annotated code** — what each line does, with tensor shapes (`[batch, seq, dim]`)
-- **Experiments** — change one thing, predict the result first, then measure it
-- **Notes** in [`notes/`](notes/) — 3-line takeaways + key equations, shapes, and masking logic
+I study language-model building blocks through annotated code and experiments, then compare results such as weight tying and parameter-efficient fine-tuning. The table below distinguishes published notebooks from material still being organized.
 
 ## Labs
 
 | # | Topic | What gets implemented | Notebook | Status |
 |---|---|---|---|---|
 | 02–04 | Prerequisites | N-gram, Word2Vec, RNN, LSTM → consolidated into `common/`, `models/` | — | ✅ |
-| 05 | Transformer | Scaled dot-product attention · causal & padding masks · Transformer block · RNN vs LSTM vs Attention vs Transformer (samples, #params, loss curves) · BeRP dataset | [Colab](https://colab.research.google.com/github/jeonghoon-jang/llm-programming/blob/main/labs/lab05_transformer.ipynb) | 🚧 |
-| 06 | Pretrained LLM | Tokenizer · Qwen2.5-1.5B loading · logits → next-token distribution · one-token generation by hand | [Colab](https://colab.research.google.com/github/jeonghoon-jang/llm-programming/blob/main/labs/lab06_prellm.ipynb) | ⏳ |
-| 07 | Fine-tuning | Chat template · greedy vs sampling · SFT dataset with prompt masking (`-100`) · LoRA · QLoRA (4-bit NF4) | [Colab](https://colab.research.google.com/github/jeonghoon-jang/llm-programming/blob/main/labs/lab07_llm_ft.ipynb) | ⏳ |
+| 05 | Transformer | Setup and Lab 4 reproduction | [Notebook](labs/lab05_transformer.ipynb) | In progress |
+| 06 | Pretrained LLM | Tokenization and next-token generation | — | Not published |
+| 07 | Fine-tuning | LoRA and QLoRA study | — | Not published |
+| HW6 | BeRP compact LM | Transformer LM and weight-tying comparison | [Notebook](hw/hw_berp_compact_lm.ipynb) | Published |
+| HW7 | LoRA | Qwen2.5-1.5B fine-tuning | [Notebook](hw/hw07_lora.ipynb) | Published |
 
 ## Structure
 
-```
-llm-programming/
-├── common/       # shared package: vocab & DataLoader, training loop, sampling (temperature, top-k), device
-├── models/       # rnn.py, lstm.py (+ attention.py, transformer.py from Lab 05)
-├── labs/         # one notebook per lab (Colab)
-├── notes/        # per-lab log: what I changed, what happened, exam points
-└── data/         # git-ignored
-```
-
-Notebooks import the shared code as `import common as cm`
-(`cm.device`, `cm.loader`, `cm.train_model`, `cm.generate_text`, ...).
-
-## Run
-
-1. Click a Colab badge above.
-2. Add a `GITHUB_TOKEN` secret in Colab (🔑 sidebar) — only needed for pushing.
-3. Run the first cell: it clones/pulls this repo, sets `sys.path`, mounts Drive for the Hugging Face cache, and prints the GPU.
+`common/` and `models/` contain the shared language-model code. `labs/` contains the Lab 05 setup and reproduction; `hw/` contains the BeRP and LoRA notebooks with saved outputs. `notes/` is reserved for study logs and `data/` for local data.
 
 ## Notes
 
